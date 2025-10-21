@@ -2,18 +2,21 @@ package com.community.events.dto.participant;
 
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * DTO for {@link com.community.events.entities.Participant}
  */
-public class ParticipantDto implements Serializable {
+public class ParticipantCreateUpdateDto implements Serializable {
     private final String email;
     private final String password;
     private final String lastName;
     private final String firstName;
     private final String phone;
 
-    public ParticipantDto(String email, String password, String lastName, String firstName, String phone) {
+    private Set<Long> roleIds;
+
+    public ParticipantCreateUpdateDto(String email, String password, String lastName, String firstName, String phone) {
         this.email = email;
         this.password = password;
         this.lastName = lastName;
@@ -45,7 +48,7 @@ public class ParticipantDto implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        ParticipantDto entity = (ParticipantDto) o;
+        ParticipantCreateUpdateDto entity = (ParticipantCreateUpdateDto) o;
         return Objects.equals(this.email, entity.email) &&
                 Objects.equals(this.password, entity.password) &&
                 Objects.equals(this.lastName, entity.lastName) &&
