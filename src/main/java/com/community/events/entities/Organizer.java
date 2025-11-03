@@ -10,6 +10,4 @@ import java.util.Set;
 @DiscriminatorValue("ORGANIZER")
 public class Organizer extends User {
     public Organizer() { super(); }
-    @OneToMany(mappedBy = "organizer", fetch = FetchType.LAZY)
-    private Set<Event> events = new HashSet<>();
 }
